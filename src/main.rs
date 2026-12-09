@@ -37,7 +37,7 @@ fn render(
 fn main() -> Result<(), String> {
     let path = std::env::args()
         .nth(1)
-        .unwrap_or_else(|| "../models/cube.obj".to_string());
+        .unwrap_or_else(|| concat!(env!("CARGO_MANIFEST_DIR"), "/models/cube.obj").to_string());
 
     let mut m = model::Model::load_obj(&path)?;
     m.normalize();
